@@ -3,6 +3,7 @@ package com.yourname.customblockoutline.gui;
 import com.yourname.customblockoutline.CustomBlockOutline;
 import com.yourname.customblockoutline.config.BooleanSetting;
 import com.yourname.customblockoutline.config.ColorSetting;
+import com.yourname.customblockoutline.config.ConfigManager;
 import com.yourname.customblockoutline.config.ModeSetting;
 import com.yourname.customblockoutline.config.NumberSetting;
 import com.yourname.customblockoutline.config.Setting;
@@ -224,6 +225,13 @@ public class SettingsScreen extends Screen {
             context.fill(swatchLeft, row.y, swatchLeft + SWATCH_SIZE, row.y + ROW_HEIGHT,
                     0xFF000000 | row.setting.get());
         }
+    }
+
+    /** Saves the settings whenever the screen closes (Done, Esc, or anything else). */
+    @Override
+    public void removed() {
+        super.removed();
+        ConfigManager.save();
     }
 
     /** Keep the game running behind the screen so the animation keeps moving. */
