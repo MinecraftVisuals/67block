@@ -10,7 +10,6 @@
   "entrypoints": {
     "client": ["com.yourname.customblockoutline.CustomBlockOutlineClient"]
   },
-  "mixins": ["customblockoutline.mixins.json"],
   "depends": {
     "fabricloader": ">=0.18.0",
     "minecraft": "~1.21.11",
